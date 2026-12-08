@@ -98,6 +98,7 @@ docker compose up -d
 | `KEYCLOAK_HOST`, `KEYCLOAK_REALM` | Keycloak's public address and realm                                          |
 | `NAVIDROME_SUBNET_PREFIX`         | The internal network between the API and Navidrome, e.g. `172.31.250` (/24)   |
 | `SPEXIPEDIA_GRAPHQL_URL`          | Spexipedia's GraphQL endpoint on the shared network: spex, numbers, change feed |
+| `SPEXIPEDIA_MEDIA_URL`            | Where Spexipedia's images (the spex posters) are fetched from, e.g. `http://spexipedia-media` on the shared network; empty uses their public address. Set it behind Cloudflare Access, which answers a server with a login page |
 | `SPEXIPEDIA_WEB_URL`              | Spexipedia's web, for *In Spexipedia* links; also the application switcher   |
 | `SPEXFLIX_GRAPHQL_URL`, `SPEXFLIX_WEB_URL` | Spexflix, for links between tracks and videos (`http://spexflix-api:8080/api/graphql` when unset; empty without Spexflix); also the application switcher |
 | `SPEXREGISTER_WEB_URL`            | Spexregister's web, for links to a spex; also the application switcher       |
