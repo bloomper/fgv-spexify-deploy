@@ -88,6 +88,7 @@ services:
       API_PUBLIC_URL: https://${API_HOST:?API_HOST must be set in .env}
       API_NAVIDROME_URL: http://spexify-navidrome:4533
       API_SPEXIPEDIA_GRAPHQL_URL: ${SPEXIPEDIA_GRAPHQL_URL:-http://spexipedia-api:8080/api/graphql}
+      API_SPEXIPEDIA_MEDIA_URL: ${SPEXIPEDIA_MEDIA_URL:-}
       SPEXIPEDIA_WEB_URL: ${SPEXIPEDIA_WEB_URL:-}
       API_SPEXFLIX_GRAPHQL_URL: ${SPEXFLIX_GRAPHQL_URL-http://spexflix-api:8080/api/graphql}
       # Spexarkivet, for the sheet music of tracks' numbers; empty leaves sheet music out
