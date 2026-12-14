@@ -91,6 +91,8 @@ services:
       API_SPEXIPEDIA_MEDIA_URL: ${SPEXIPEDIA_MEDIA_URL:-}
       SPEXIPEDIA_WEB_URL: ${SPEXIPEDIA_WEB_URL:-}
       API_SPEXFLIX_GRAPHQL_URL: ${SPEXFLIX_GRAPHQL_URL-http://spexflix-api:8080/api/graphql}
+      # Spexregister, for the spexare credited on tracks (role MEDIA); empty leaves them unnamed
+      API_SPEXREGISTER_GRAPHQL_URL: ${SPEXREGISTER_GRAPHQL_URL-http://spexregister-api:8080/api/graphql}
       # Spexarkivet, for the sheet music of tracks' numbers; empty leaves sheet music out
       API_ARCHIVE_GRAPHQL_URL: ${ARCHIVE_GRAPHQL_URL-http://archive-api:8080/api/graphql}
       ARCHIVE_WEB_URL: ${ARCHIVE_WEB_URL:-}
