@@ -101,7 +101,8 @@ docker compose up -d
 | `SPEXIPEDIA_MEDIA_URL`            | Where Spexipedia's images (the spex posters) are fetched from, e.g. `http://spexipedia-media` on the shared network; empty uses their public address. Set it behind Cloudflare Access, which answers a server with a login page |
 | `SPEXIPEDIA_WEB_URL`              | Spexipedia's web, for *In Spexipedia* links; also the application switcher   |
 | `SPEXFLIX_GRAPHQL_URL`, `SPEXFLIX_WEB_URL` | Spexflix, for links between tracks and videos (`http://spexflix-api:8080/api/graphql` when unset; empty without Spexflix); also the application switcher |
-| `SPEXREGISTER_WEB_URL`            | Spexregister's web, for links to a spex; also the application switcher       |
+| `SPEXREGISTER_GRAPHQL_URL`        | Spexregister's GraphQL endpoint on the shared network (default `http://spexregister-api:8080/api/graphql`), asked with `fgv-spexify-service`'s role `MEDIA` for the spexare credited on tracks and for picking them; empty leaves credited spexare unnamed |
+| `SPEXREGISTER_WEB_URL`            | Spexregister's web, for links to a spex and to credited spexare for those who can open it; also the application switcher |
 | `REVIVAL_WEB_URL`             | Nyuppsättning's web, for the application switcher                            |
 | `ARCHIVE_GRAPHQL_URL` | Spexarkivet's GraphQL API, for the sheet music of tracks' numbers (the `SPEXIFY` role on `fgv-archive`); `http://archive-api:8080/api/graphql` when unset, empty without it |
 | `SPEXGRAM_WEB_URL`, `ARCHIVE_WEB_URL` | Spexgram's and Spexarkiv's webs, for the application switcher and, `ARCHIVE_WEB_URL`, links to arrangements |
