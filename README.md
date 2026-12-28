@@ -106,6 +106,7 @@ docker compose up -d
 | `REVIVAL_WEB_URL`             | Nyuppsättning's web, for the application switcher                            |
 | `ARCHIVE_GRAPHQL_URL` | Spexarkivet's GraphQL API, for the sheet music of tracks' numbers (the `SPEXIFY` role on `fgv-archive`); `http://archive-api:8080/api/graphql` when unset, empty without it |
 | `SPEXGRAM_WEB_URL`, `ARCHIVE_WEB_URL` | Spexgram's and Spexarkiv's webs, for the application switcher and, `ARCHIVE_WEB_URL`, links to arrangements |
+| `MEDIA_DIR`                       | The host's folder for the music and covers (default `./data/media`); see *Media on another disk* |
 | `API_IMPORT_SAMPLE_DATA`          | `true` on staging only: replaces all data at every start                     |
 | `API_SAMPLE_DATA_SIZE`            | `small` or `large`                                                           |
 | `SUPPORT_EMAIL`, `FEEDBACK_EMAIL` | Shown on the Support and About pages                                         |
@@ -126,7 +127,7 @@ only makes open players ask for new ones.
 
 ## Media
 
-Everything lies under `data/media/`, mounted into the API; Navidrome mounts only `data/media/music` and only reads it:
+Everything lies under `MEDIA_DIR` (`data/media/` by default), mounted into the API; Navidrome mounts only its `music/` and only reads it:
 
 | Folder         | Content                                  |
 |----------------|------------------------------------------|
@@ -135,6 +136,31 @@ Everything lies under `data/media/`, mounted into the API; Navidrome mounts only
 | `trash/`       | Trashed tracks, until an admin empties the trash |
 | `covers/`      | Every album's cover                      |
 | `uploads/`     | Unfinished uploads, deleted after 24 hours |
+
+### Media on another disk
+
+`MEDIA_DIR` in `.env` moves the music and covers to another disk or a network share, e.g. `MEDIA_DIR=/mnt/media/fgv/spexify`.
+Without it they lie in `data/media/`. The database, Navidrome's data, imports and logs stay on the local disk;
+databases don't belong on a network share.
+
+```shell
+sudo mkdir -p /mnt/media/fgv/spexify/music
+sudo chown -R 1000:1000 /mnt/media/fgv/spexify
+```
+
+The containers write as UID 1000. An NFS server may refuse `chown` from root; set the owner on the server then.
+
+Use a folder below the mount point, not the mount point itself. Docker doesn't create a missing `MEDIA_DIR`, so the
+containers fail to start when the disk isn't mounted instead of writing to the local disk. Docker doesn't try again by
+itself, so let it wait for the mount when the host starts, with `sudo systemctl edit docker`:
+
+```ini
+[Unit]
+RequiresMountsFor=/mnt/media
+```
+
+To move an existing deployment: `docker compose down`, copy with `sudo rsync -aH data/media/ <MEDIA_DIR>/`, set
+`MEDIA_DIR`, and `docker compose up -d`. Delete the old folder when everything works.
 
 ## First start
 

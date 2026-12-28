@@ -65,7 +65,13 @@ services:
       retries: 10
       start_period: 20s
     volumes:
-      - ./data/media/music:/music:ro
+      - type: bind
+        source: ${MEDIA_DIR:-./data/media}/music
+        target: /music
+        read_only: true
+        # A missing folder (a disk that isn't mounted) is an error instead of an empty folder on the host
+        bind:
+          create_host_path: false
       - ./data/navidrome:/data
     networks:
       navidrome:
@@ -118,7 +124,12 @@ services:
         condition: service_healthy
     volumes:
       - ./data/api/log_data:/data/log_data
-      - ./data/media:/data/media
+      - type: bind
+        source: ${MEDIA_DIR:-./data/media}
+        target: /data/media
+        # A missing folder (a disk that isn't mounted) is an error instead of an empty folder on the host
+        bind:
+          create_host_path: false
       - ./data/imports:/data/imports
     networks:
       default:
