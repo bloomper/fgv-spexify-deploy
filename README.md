@@ -42,7 +42,7 @@ port and no route to the internet.
 | `staging.env.example`    | Template for `.env` on the staging host                                          |
 | `production.env.example` | Template for `.env` on the production host                                       |
 | `bin/init-secrets.sh`    | Generates secrets into `secrets/` and copies the client secrets from `fgv-infra-deploy` |
-| `bin/backup-db.sh`       | Dumps the database into `backups/`, pruning dumps older than 14 days             |
+| `bin/backup-db.sh`       | Backs up the database with restic, encrypted, keeping 14 days             |
 | `bin/backup-media.sh`    | Backs up the media, Navidrome's database and the app password key with restic    |
 | `bin/reset-navidrome.sh` | Starts Navidrome from scratch (not in production)                                |
 
@@ -182,6 +182,17 @@ halves its memory.
 | `API_MEMORY` | `768m` | The API's memory limit |
 | `MYSQL_BUFFER_POOL_SIZE` | `128M` | InnoDB's buffer pool; raise it when the database outgrows it |
 
+## Backups
+
+`bin/backup-db.sh` and `bin/backup-media.sh` back up to restic, which encrypts everything. Schedule both nightly in cron as
+`fgv-infra-deploy`'s *Backups with restic* describes, which also covers the repository and its password. `BACKUP_KEEP_DAYS` sets how
+many days of database backups to keep (default 14). To restore the latest dump:
+
+```shell
+restic dump --tag spexify-db --path /spexify-mysql.sql latest spexify-mysql.sql | docker compose exec -T spexify-mysql \
+  sh -c 'MYSQL_PWD=$(cat /run/secrets/MYSQL_ROOT_PASSWORD) mysql -uroot "$MYSQL_DATABASE"'
+```
+
 ## Production
 
 - `.env` from `production.env.example`: `DEPLOY_ENV=production` (the API then refuses sample data),
@@ -189,7 +200,7 @@ halves its memory.
 - No Cloudflare: `COMPOSE_FILE` leaves out `compose.tunnel.yaml` and needs no `secrets/cloudflared.env`. Production's
   own reverse proxy terminates TLS and forwards `WEB_HOST` to `spexify-web:3000` (tus chunks of up to 50 MB) and
   `API_HOST` to `spexify-api:8080`, without buffering streams, as `fgv-infra-deploy`'s *Edge proxy* describes.
-- `bin/backup-db.sh` and `bin/backup-media.sh` in cron, with `backups/` copied off the host.
+- `bin/backup-db.sh` and `bin/backup-media.sh` in cron (see *Backups*).
 - The music from the old Subsonic server is moved in once with `fgv-spexify-migration` before `spexify.fgv.nu` is
   pointed at this host. Subsonic apps then connect to `API_HOST`, not `spexify.fgv.nu`.
 

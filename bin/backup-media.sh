@@ -12,5 +12,5 @@ cd "$(dirname "$0")/.."
 MEDIA_DIR=${MEDIA_DIR:-$(sed -n 's/^MEDIA_DIR=//p' .env 2>/dev/null | tail -n 1 || true)}
 MEDIA_DIR=${MEDIA_DIR:-./data/media}
 
-restic backup --tag spexify "$MEDIA_DIR/music" "$MEDIA_DIR/unpublished" "$MEDIA_DIR/covers" ./data/navidrome ./secrets/API_APP_PASSWORD_ENCRYPTION_KEY
-restic forget --tag spexify --keep-daily 14 --keep-weekly 8 --keep-monthly 12 --prune
+restic backup --retry-lock 30m --tag spexify "$MEDIA_DIR/music" "$MEDIA_DIR/unpublished" "$MEDIA_DIR/covers" ./data/navidrome ./secrets/API_APP_PASSWORD_ENCRYPTION_KEY
+restic forget --retry-lock 30m --tag spexify --keep-daily 14 --keep-weekly 8 --keep-monthly 12 --prune
